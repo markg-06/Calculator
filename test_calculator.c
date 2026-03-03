@@ -70,7 +70,16 @@ void test_multiply_by_zero(void){
 }
 //this is the divide test
 void test_divide_positive_numbers(void){
-    TEST_ASSERT_EQUAL(5, divide(10,2)); //should fail here, not defined in calculator.h or calculator.c
+    TEST_ASSERT_EQUAL(5, divide(10,2)); //expects 5. 10/2 = 5.
+}
+void test_divide_negative_and_positive_numbers(void){
+    TEST_ASSERT_EQUAL(-16.5, divide(-33,2)); // expects -16.5. -33/2 = -16.5
+}
+void test_divide_negative_numbers(void){
+    TEST_ASSERT_EQUAL(16, divide(-32,-2)); // expects 16. -32/-2 = 16
+}
+void test_divide_by_zero(void){
+    TEST_ASSERT_EQUAL(0, divide(10,0)); // expects 0. division by zero should return 0 since we added that possibility in the divide function in calculator.c 
 }
 int main(void){
     UNITY_BEGIN();
@@ -89,5 +98,9 @@ int main(void){
     RUN_TEST(test_multiply_positive_and_negative_numbers);
     RUN_TEST(test_multiply_negative_numbers);
     RUN_TEST(test_multiply_by_zero);
+    RUN_TEST(test_divide_positive_numbers);
+    RUN_TEST(test_divide_negative_and_positive_numbers);
+    RUN_TEST(test_divide_negative_numbers);
+    RUN_TEST(test_divide_by_zero); 
     return UNITY_END();
 }
