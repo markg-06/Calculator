@@ -50,6 +50,6 @@ int main(void){
     RUN_TEST(test_add_zero);
     RUN_TEST(test_overflow);
     RUN_TEST(test_underflow);
-    //RUN_TEST(test_subtract_positive_numbers);
+    RUN_TEST(test_subtract_positive_numbers);
     return UNITY_END();
 }
