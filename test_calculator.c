@@ -56,9 +56,9 @@ void test_subtract_zero(void){
     TEST_ASSERT_EQUAL(-10, subtract (0,10)); // expect value of -10. 0 - 10 = -10.
 }
 //this is the multiply test.
-//void test_multiply_positive_numbers(void){
-   // TEST_ASSERT_EQUAL(20, multiply(10,2));// should fail since no function is defined yet in calcularor.c and .h
-//}
+void test_multiply_positive_numbers(void){
+   TEST_ASSERT_EQUAL(20, multiply(10,2));// should fail since no function is defined yet in calcularor.c and .h
+}
 
 int main(void){
     UNITY_BEGIN();
