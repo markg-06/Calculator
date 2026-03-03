@@ -38,9 +38,27 @@ void test_underflow(void){
     TEST_ASSERT_TRUE(result > 0); //This checks if underflow occured.
 }
 
+// this is the subtract test.
 void test_subtract_positive_numbers(void){
-    TEST_ASSERT_EQUAL(1, subtract (5,4)); // should fail since there's no subtract function defined in calculator.c or calculator.h
+    TEST_ASSERT_EQUAL(1, subtract (5,4)); // expect value of 1. 5-4 =1.
 }
+void test_subtract_negative_and_positive_numbers(void){
+    TEST_ASSERT_EQUAL(-9, subtract (-5,4)); // expect value of -9. -5 - 4 = -9.
+}
+void test_subtract_negative_numbers(void){
+    TEST_ASSERT_EQUAL(-6, subtract (-10,-4)); // expect value of -6. -10 - (-4) = -10 + 4 = -6.
+}
+void test_subtract_positve_and_negative_numbers(void){
+    TEST_ASSERT_EQUAL(9, subtract (5,-4)); // expect value of 9. 5 - (-4) = 5 + 4 = 9.
+}
+void test_subtract_zero(void){
+    TEST_ASSERT_EQUAL(10, subtract (10,0)); // expect value of 10. 10 - 0 = 10.
+    TEST_ASSERT_EQUAL(-10, subtract (0,10)); // expect value of -10. 0 - 10 = -10.
+}
+//this is the multiply test.
+//void test_multiply_positive_numbers(void){
+   // TEST_ASSERT_EQUAL(20, multiply(10,2));// should fail since no function is defined yet in calcularor.c and .h
+//}
 
 int main(void){
     UNITY_BEGIN();
@@ -51,5 +69,7 @@ int main(void){
     RUN_TEST(test_overflow);
     RUN_TEST(test_underflow);
     RUN_TEST(test_subtract_positive_numbers);
+    RUN_TEST(test_subtract_negative_and_positive_numbers);
+    RUN_TEST(test_subtract_negative_numbers);
     return UNITY_END();
 }
