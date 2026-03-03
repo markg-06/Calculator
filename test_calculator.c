@@ -57,9 +57,18 @@ void test_subtract_zero(void){
 }
 //this is the multiply test.
 void test_multiply_positive_numbers(void){
-   TEST_ASSERT_EQUAL(20, multiply(10,2));// should fail since no function is defined yet in calcularor.c and .h
+   TEST_ASSERT_EQUAL(20, multiply(10,2)); //expect value of 20. 10*2 = 20.
 }
-
+void test_multiply_positive_and_negative_numbers(void){
+    TEST_ASSERT_EQUAL(-20, multiply(10,-2)); //expect the value of -20. 10*-2 =-20
+}
+void test_multiply_negative_numbers(void){
+    TEST_ASSERT_EQUAL(20, multiply(-10,-2)); //expect value of 20. -10*-2 = 20.
+}
+void test_multiply_by_zero(void){
+   TEST_ASSERT_EQUAL(0, multiply(10,0)); //expect value of 0 
+}
+    
 int main(void){
     UNITY_BEGIN();
     RUN_TEST(test_add_positive_numbers);
@@ -71,5 +80,11 @@ int main(void){
     RUN_TEST(test_subtract_positive_numbers);
     RUN_TEST(test_subtract_negative_and_positive_numbers);
     RUN_TEST(test_subtract_negative_numbers);
+    RUN_TEST(test_subtract_positve_and_negative_numbers);
+    RUN_TEST(test_subtract_zero);
+    RUN_TEST(test_multiply_positive_numbers);
+    RUN_TEST(test_multiply_positive_and_negative_numbers);
+    RUN_TEST(test_multiply_negative_numbers);
+    RUN_TEST(test_multiply_by_zero);
     return UNITY_END();
 }
