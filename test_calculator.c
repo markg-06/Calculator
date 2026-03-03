@@ -38,6 +38,10 @@ void test_underflow(void){
     TEST_ASSERT_TRUE(result > 0); //This checks if underflow occured.
 }
 
+void test_subtract_positive_numbers(void){
+    TEST_ASSERT_EQUAL(1, subtract (5,4)); // should fail since there's no subtract function defined in calculator.c or calculator.h
+}
+
 int main(void){
     UNITY_BEGIN();
     RUN_TEST(test_add_positive_numbers);
@@ -46,5 +50,6 @@ int main(void){
     RUN_TEST(test_add_zero);
     RUN_TEST(test_overflow);
     RUN_TEST(test_underflow);
+    //RUN_TEST(test_subtract_positive_numbers);
     return UNITY_END();
 }
