@@ -68,7 +68,10 @@ void test_multiply_negative_numbers(void){
 void test_multiply_by_zero(void){
    TEST_ASSERT_EQUAL(0, multiply(10,0)); //expect value of 0 
 }
-    
+//this is the divide test
+void test_divide_positive_numbers(void){
+    TEST_ASSERT_EQUAL(5, divide(10,2)); //should fail here, not defined in calculator.h or calculator.c
+}
 int main(void){
     UNITY_BEGIN();
     RUN_TEST(test_add_positive_numbers);
