@@ -27,11 +27,24 @@ void test_add_zero(void){
     TEST_ASSERT_EQUAL(0, add(0,0));// expect 0+0 = 0
 }
 
+void test_overflow(void){
+    int result = add(INT_MAX, 1);// should wrap around or cause und behavior.
+    TEST_ASSERT_TRUE(result < 0); // Expect overflow to wrap around to a negative value
+}
+
+//Test integer underflow
+void test_underflow(void){
+    int result = add(INT_MIN, -1);
+    TEST_ASSERT_TRUE(result > 0); //This checks if underflow occured.
+}
+
 int main(void){
     UNITY_BEGIN();
     RUN_TEST(test_add_positive_numbers);
     RUN_TEST(test_add_positive_and_negative_numbers);
     RUN_TEST(test_add_negative_numbers);
     RUN_TEST(test_add_zero);
+    RUN_TEST(test_overflow);
+    RUN_TEST(test_underflow);
     return UNITY_END();
 }
