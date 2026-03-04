@@ -73,7 +73,7 @@ void test_divide_positive_numbers(void){
     TEST_ASSERT_EQUAL(5, divide(10,2)); //expects 5. 10/2 = 5.
 }
 void test_divide_negative_and_positive_numbers(void){
-    TEST_ASSERT_EQUAL(-16.5, divide(-33,2)); // expects -16.5. -33/2 = -16.5
+    TEST_ASSERT_EQUAL(-16, divide(-33,2)); // expects -16.5. -33/2 = -16 as it's an int
 }
 void test_divide_negative_numbers(void){
     TEST_ASSERT_EQUAL(16, divide(-32,-2)); // expects 16. -32/-2 = 16
